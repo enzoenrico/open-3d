@@ -12,7 +12,17 @@ type TnewTicket = {
 
 export async function GET() {
 	try {
-		const tickets = await prisma.ticket.findMany()
+		const tickets = [
+			{
+				id: '1',
+				title: 'Sample Ticket',
+				description: 'This is a sample ticket.',
+				status: 'OPEN',
+				created_at: new Date().toISOString(),
+				authorId: "1",
+				printInfoId: "1"
+			}
+		]
 		return NextResponse.json(tickets)
 	} catch (error) {
 		console.error('Error fetching tickets:', error)
